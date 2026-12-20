@@ -218,3 +218,23 @@ export const generateTicketSurveyLink = async (ctx, ticketId, payload = {}) => {
     return catchError(error);
   }
 };
+
+export const listInboxTickets = async (ctx, params = {}) => {
+  try {
+    const headers = await ctx.getRequestHeaders(ctx);
+    const res = await axios.get(`${ctx.url}/tickets/inbox`, { headers, params });
+    return res?.data;
+  } catch (error) {
+    return catchError(error);
+  }
+};
+
+export const getTicketFields = async (ctx) => {
+  try {
+    const headers = await ctx.getRequestHeaders(ctx);
+    const res = await axios.get(`${ctx.url}/tickets/fields`, { headers });
+    return res?.data;
+  } catch (error) {
+    return catchError(error);
+  }
+};

@@ -80,6 +80,16 @@ let payload = {
 const tickets = await client.tickets.list(payload);
 ```
 
+#### [List inbox tickets](https://docs.glassix.com/reference/get-tickets-inbox):
+
+```javascript
+const payload = {
+	view: "mine", // "mine" | "unassigned" | "all"
+	count: 50, // 1-100, optional
+};
+const result = await client.tickets.inbox(payload);
+```
+
 #### [Send](https://docs.glassix.com/reference/send-ticket):
 
 ```javascript
@@ -210,6 +220,12 @@ const payload = {
 	participantId: 1,
 };
 const result = await client.tickets.generateSurveyLink(ticketId, payload);
+```
+
+#### [List ticket fields](https://docs.glassix.com/reference/get-tickets-fields):
+
+```javascript
+const result = await client.tickets.fields();
 ```
 
 ### Users:
@@ -433,6 +449,12 @@ const payload = {
 const result = await client.protocols.send(payload);
 ```
 
+#### [List channels](https://docs.glassix.com/reference/get-protocols-identifiers):
+
+```javascript
+const result = await client.protocols.identifiers();
+```
+
 ### Phone Calls:
 
 #### [Started](https://docs.glassix.com/reference/send-interactive-document):
@@ -499,6 +521,18 @@ const payload = {
 	deleteEvent: "false",
 };
 const result = await client.webhooks.getevents(payload);
+```
+
+### Search:
+
+#### [Search Tickets](https://docs.glassix.com/reference/search-tickets):
+
+```javascript
+const payload = {
+	sortOrder: "Newest",
+	page: 1
+};
+const result = await client.search.searchTickets(payload);
 ```
 
 ## License
