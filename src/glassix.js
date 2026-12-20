@@ -17,7 +17,9 @@ import {
   scrambleTicket,
   pdfTicket,
   htmlTicket,
-  generateTicketSurveyLink
+  generateTicketSurveyLink,
+  listInboxTickets,
+  getTicketFields
 } from './API/tickets';
 import {
   getAllUsers,
@@ -44,11 +46,12 @@ import {
   deleteCannedReply
 } from './API/cannedReplies';
 import sendInteractiveDocument from './API/interactiveDocuments';
-import sendProtocol from './API/protocols';
+import { sendProtocol, getIdentifiers } from './API/protocols';
 import { audioLinkPhoneCall, endedPhoneCall, startedPhoneCall } from './API/phoneCalls';
 import getevents from './API/webhooks';
 import upload from './API/files';
 import catchError from './helpers/catchError';
+import searchTickets from './API/search';
 
 class glassix {
   constructor(clientOptions) {
@@ -115,6 +118,8 @@ class glassix {
       pdf: (ticketId, payload) => pdfTicket(self, ticketId, payload),
       html: (ticketId, payload) => htmlTicket(self, ticketId, payload),
       generateSurveyLink: (ticketId, payload) => generateTicketSurveyLink(self, ticketId, payload),
+      inbox: params => listInboxTickets(self, params),
+      fields: () => getTicketFields(self),
     };
   }
 
@@ -178,6 +183,7 @@ class glassix {
     const self = this;
     return {
       send: payload => sendProtocol(self, payload),
+      identifiers: () => getIdentifiers(self),
     };
   }
 
@@ -202,9 +208,16 @@ class glassix {
   // PROTOCOLS ENDPOINTS
   get webhooks() {
     const self = this;
-    console.log(self);
     return {
       getevents: payload => getevents(self, payload)
+    };
+  }
+
+  // SEARCH ENDPOINTS
+  get search() {
+    const self = this;
+    return {
+      searchTickets: payload => searchTickets(self, payload)
     };
   }
 }
